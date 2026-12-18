@@ -179,6 +179,7 @@ const Level = struct {
     title: []const u8,
     title_line1: []const u8 = "",
     title_line2: []const u8 = "",
+    title_line3: []const u8 = "",
     phase1_fns: []const *const fn (*[10][8]Dot) void = &.{},
     phase2_fns: []const *const fn (*[10][8]Dot) void = &.{},
     a_press_fns: []const *const fn (*[10][8]Dot) void = &.{},
@@ -216,6 +217,7 @@ const levels = [_]Level{
         .title = "Level 4",
         .title_line1 = fromUtf8("_¿%. ¯¿%_"),
         .title_line2 = fromUtf8("».%»¯ 10.5¯%¶"),
+        .title_line3 = "stop guessing",
         .phase1_fns = &.{ @"_¿%.", @"¯¿%_" },
         .phase2_fns = &.{@"».%»¯"},
         .check_win_fn = @"10.5¯%¶",
@@ -272,6 +274,7 @@ fn drawLevelTitle(level: u8) void {
     drawTextCentered(levels[level - 1].title, 30, 2, white);
     drawTextCentered(levels[level - 1].title_line1, 55, 1, yellow);
     drawTextCentered(levels[level - 1].title_line2, 70, 1, yellow);
+    drawTextCentered(levels[level - 1].title_line3, 100, 1, white);
 }
 
 fn checkDots(level: u8, from_which_input: enum { movement, a_press }) void {
@@ -716,10 +719,10 @@ fn drawEndCredits() void {
 
     cart.rect(.{ .x = 0, .y = 0, .width = 160, .height = 128, .fill_color = black });
     drawTextCentered("The End", 10, 2, white);
-    drawTextCentered("thanks for playing", 40, 1, yellow);
-    drawTextCentered("my puzzle game!", 50, 1, yellow);
-    drawTextCentered("  - Josh Wolfe", 70, 1, yellow);
-    drawTextCentered("     SYLC 2026", 80, 1, yellow);
+    drawTextCentered("thanks for playing", 40, 1, white);
+    drawTextCentered("my puzzle game!", 50, 1, white);
+    drawTextCentered("  - Josh Wolfe", 70, 1, white);
+    drawTextCentered("     SYLC 2026", 80, 1, white);
 }
 
 fn drawLevelSelect(level: u8) void {
